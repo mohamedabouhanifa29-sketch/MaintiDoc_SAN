@@ -1,0 +1,12 @@
+.venv
+.git
+__pycache__
+*.pyc
+backups
+logs
+data/private
+data/tickets
+data/mlflow
+data/retrieval
+data/evaluation/release_journal
+*.tar.gz

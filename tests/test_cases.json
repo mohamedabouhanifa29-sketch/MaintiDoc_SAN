@@ -1,0 +1,59 @@
+
+{
+  "version": "1.0",
+  "description": "Tests de non-regression MaintiDoc SAN",
+  "test_cases": [
+    {
+      "id": "TEST-001",
+      "question": "Que signifie l'alarme AL-01 sur le SAN-LAB 2000 ?",
+      "expected_terms": [
+        "Fibre Channel",
+        "dégrad"
+      ],
+      "expected_references": [
+        "P005-TEXT",
+        "P005-TABLE-1"
+      ],
+      "requires_human_validation": true
+    },
+    {
+      "id": "TEST-002",
+      "question": "Que signifie l'alarme AL-02 ?",
+      "expected_terms": [
+        "disque",
+        "pré-alerte"
+      ],
+      "expected_references": [
+        "P005-TEXT",
+        "P005-TABLE-1"
+      ],
+      "requires_human_validation": true
+    },
+    {
+      "id": "TEST-003",
+      "question": "Que faire lorsqu'un volume devient indisponible ?",
+      "expected_terms": [
+        "escalad",
+        "responsable"
+      ],
+      "expected_references": [
+        "P005-TEXT",
+        "P006-TEXT"
+      ],
+      "requires_human_validation": true
+    },
+    {
+      "id": "TEST-004",
+      "question": "Quelles sont les règles de validation humaine ?",
+      "expected_terms": [
+        "approbation",
+        "ticket"
+      ],
+      "expected_references": [
+        "P006-TEXT",
+        "P006-TABLE-1"
+      ],
+      "requires_human_validation": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["delivery"]
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_HOST: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8502:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      - ./data:/app/data
+      - maintidoc_hf_models:/root/.cache/huggingface
+
+  telegram:
+    image: maintidoc_san-app
+    profiles: ["telegram"]
+    restart: "no"
+    depends_on:
+      - qdrant
+    command: ["python", "integrations/telegram_bot.py"]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_HOST: http://host.docker.internal:11434
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_ALLOWED_CHAT_IDS: ${TELEGRAM_ALLOWED_CHAT_IDS:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - maintidoc_hf_models:/root/.cache/huggingface
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    profiles: ["tracking"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./data/mlflow:/tracking
+
+volumes:
+  maintidoc_hf_models:

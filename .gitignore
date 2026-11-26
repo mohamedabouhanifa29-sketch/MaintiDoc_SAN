@@ -1,0 +1,51 @@
+.venv/
+__pycache__/
+*.pyc
+data/private/
+data/tickets/
+data/mlflow/
+data/retrieval/
+data/indexes/
+data/evaluation/runtime_events.jsonl
+data/evaluation/release_journal/
+backups/
+logs/
+*.tar.gz
+.env
+.streamlit/secrets.toml
+
+# Modeles IA locaux volumineux
+models/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+
+# Secrets et configurations locales
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Fichiers temporaires
+.pytest_cache/
+.ruff_cache/
+
+# Documents et données locales
+data/
+deliverables/
+
+# Archives et sauvegardes
+*.zip
+*.backup
+*.lock
+
+# Fichiers de configuration potentiellement sensibles
+.env
+.env.*
+!.env.example
+*secret*
+*password*
+*token*
+
